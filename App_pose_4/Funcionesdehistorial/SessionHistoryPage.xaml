@@ -1,0 +1,78 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:App_pose_4"
+             x:Class="App_pose_4.SessionHistoryPage"
+             Title="Historial de Sesiones">
+
+    <!-- Añade recursos para el encabezado de grupo -->
+    <ContentPage.Resources>
+        <DataTemplate x:Key="GroupHeaderTemplate">
+            <Label Text="{Binding Key}" 
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   BackgroundColor="#512DA8"
+                   TextColor="White"
+                   Padding="10,5"/>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *">
+        <SearchBar Placeholder="Buscar sesiones..."
+                   TextChanged="OnSearchTextChanged"
+                   Grid.Row="0"/>
+
+        <CollectionView x:Name="sessionsCollection"
+                        ItemsSource="{Binding SessionsGrouped}"
+                        IsGrouped="True"
+                        GroupHeaderTemplate="{StaticResource GroupHeaderTemplate}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSessionSelected"
+                        Grid.Row="1">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:AnalysisSession">
+                    <Frame Padding="10" CornerRadius="10" Margin="5">
+                        <Grid ColumnDefinitions="Auto, *, Auto"
+                              RowDefinitions="Auto, Auto, Auto">
+
+                            <!-- Miniatura -->
+                            <Image Source="{Binding ThumbnailPath}"
+                                   WidthRequest="80"
+                                   HeightRequest="80"
+                                   Aspect="AspectFill"
+                                   Grid.RowSpan="3"
+                                   Grid.Column="0"/>
+
+                            <!-- Nombre y fecha -->
+                            <Label Text="{Binding CustomName}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   Grid.Column="1"
+                                   Grid.Row="0"/>
+
+                            <Label Text="{Binding CreatedAt, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                   Grid.Column="1"
+                                   Grid.Row="1"/>
+
+                            <!-- Tipo de análisis -->
+                            <Label Text="{Binding Configuration.Name}"
+                                   TextColor="#512DA8"
+                                   Grid.Column="1"
+                                   Grid.Row="2"/>
+
+                            <!-- Indicador de calidad -->
+                            <Label Text="{Binding AveragePostureScore, StringFormat='{0:F0}%'}"
+                                   BackgroundColor="#9E9E9E"
+                                   TextColor="White"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Start"
+                                   Padding="10,5"
+                                   Grid.Column="2"
+                                   Grid.Row="0"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

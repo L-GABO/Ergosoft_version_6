@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:microcharts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             x:Class="App_pose_4.Mostrargrafica"
+             BackgroundColor="#f5f9ff">
+    
+    <Grid ColumnDefinitions="250,*">
+        <!-- Menú lateral -->
+        <Grid Grid.Column="0"
+      BackgroundColor="White"
+      Padding="20,40,20,20">
+
+            <VerticalStackLayout Spacing="14">
+
+                <Label Text="Visualizaciones"
+               FontSize="18"
+               FontAttributes="Bold"
+               Padding="0,0,0,6"/>
+
+                <!-- Resumen General -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" VerticalOptions="Center">
+                    <Image Source="pastel_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   VerticalOptions="Center" />
+                    <Frame x:Name="SummaryFrame"
+                   Grid.Column="1"
+                   Padding="8,6"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="FillAndExpand">
+                        <Label Text="Resumen General"
+                       VerticalOptions="Center"
+                       TextColor="#333"/>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSummaryClicked" />
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </Grid>
+
+                <!-- Distribución por Frame -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Image Source="barras_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   VerticalOptions="Center" />
+                    <Frame x:Name="FrameDistributionFrame"
+                   Grid.Column="1"
+                   Padding="8,6"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="FillAndExpand">
+                        <Label Text="Distribución por Frame"
+                       VerticalOptions="Center"
+                       TextColor="#333"/>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFrameDistributionClicked" />
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </Grid>
+
+                <!-- Línea de Tiempo -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Image Source="realtime_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   VerticalOptions="Center" />
+                    <Frame x:Name="AccumulativeFrameItem"
+                   Grid.Column="1"
+                   Padding="8,6"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="FillAndExpand">
+                        <Label Text="Línea de Tiempo"
+                       VerticalOptions="Center"
+                       TextColor="#333"/>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAccumulativeClicked" />
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </Grid>
+
+                <!-- Comparación por Ángulo -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Image Source="angulo_2_icono.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   VerticalOptions="Center" />
+                    <Frame x:Name="AngleComparisonFrame"
+                   Grid.Column="1"
+                   Padding="8,6"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="FillAndExpand">
+                        <Label Text="Comparación por Ángulo"
+                       VerticalOptions="Center"
+                       TextColor="#333"/>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAngleComparisonClicked" />
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </Grid>
+
+                <!-- Tendencias -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Image Source="tendencias_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   VerticalOptions="Center" />
+                    <Frame x:Name="TrendsFrame"
+                   Grid.Column="1"
+                   Padding="8,6"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="FillAndExpand">
+                        <Label Text="Tendencias"
+                       VerticalOptions="Center"
+                       TextColor="#333"/>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTrendsClicked" />
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </Grid>
+
+                <BoxView HeightRequest="1" BackgroundColor="#cccccc" Margin="0,12"/>
+
+                <Label Text="Opciones" FontSize="16" FontAttributes="Bold"/>
+
+                <!-- Exportar -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Image Source="exportar_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   VerticalOptions="Center" />
+                    <Frame x:Name="ExportFrame"
+                   Grid.Column="1"
+                   Padding="8,6"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="FillAndExpand">
+                        <Label Text="Exportar Datos"
+                       VerticalOptions="Center"
+                       TextColor="#333"/>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnExportClicked" />
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </Grid>
+
+                <!-- Actualizar -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Image Source="actualizar_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   VerticalOptions="Center" />
+                    <Frame x:Name="RefreshFrame"
+                   Grid.Column="1"
+                   Padding="8,6"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False"
+                   HorizontalOptions="FillAndExpand">
+                        <Label Text="Actualizar"
+                       VerticalOptions="Center"
+                       TextColor="#333"/>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRefreshClicked" />
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </Grid>
+
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Contenido principal -->
+        <Grid Grid.Column="1">
+            <!-- Etiqueta para cuando no hay datos -->
+            <Label x:Name="noDataLabel" 
+                   Text="No hay datos disponibles. Procesa un video primero." 
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   FontSize="18"
+                   IsVisible="False"/>
+
+            <!-- Contenedor principal de gráficas -->
+            <ScrollView x:Name="chartsContainer" IsVisible="True">
+                <Grid Padding="20">
+                    <!-- Fondo degradado -->
+                    <BoxView>
+                        <BoxView.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#e3f1fd" Offset="0"/>
+                                <GradientStop Color="#fefdfb" Offset="1"/>
+                            </LinearGradientBrush>
+                        </BoxView.Background>
+                    </BoxView>
+
+                    <!-- Resumen General (por defecto) -->
+                    <VerticalStackLayout x:Name="SummarySection" IsVisible="True" Spacing="20">
+                        <Label Text="Resumen del Análisis"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#03408c"/>
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15">
+                            <!-- Tarjeta Correcto -->
+                            <Border StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="#e8f5e9"
+                                    Stroke="LightGray"
+                                    StrokeThickness="1"
+                                    Padding="15">
+                                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                                    <Label Text="Correcto" FontSize="16" FontAttributes="Bold" TextColor="#2e7d32"/>
+                                    <Label x:Name="lblCorrectCount" Text="0" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <microcharts:ChartView 
+                                        x:Name="pieChartCorrect"
+                                        HeightRequest="150"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <!-- Tarjeta Advertencia -->
+                            <Border Grid.Column="1"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="#fffde7"
+                                    Stroke="LightGray"
+                                    StrokeThickness="1"
+                                    Padding="15">
+                                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                                    <Label Text="Advertencia" FontSize="16" FontAttributes="Bold" TextColor="#f9a825"/>
+                                    <Label x:Name="lblWarningCount" Text="0" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <microcharts:ChartView 
+                                        x:Name="pieChartWarning"
+                                        HeightRequest="150"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <!-- Tarjeta Incorrecto -->
+                            <Border Grid.Column="2"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="#ffebee"
+                                    Stroke="LightGray"
+                                    StrokeThickness="1"
+                                    Padding="15">
+                                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                                    <Label Text="Incorrecto" FontSize="16" FontAttributes="Bold" TextColor="#c62828"/>
+                                    <Label x:Name="lblIncorrectCount" Text="0" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <microcharts:ChartView 
+                                        x:Name="pieChartIncorrect"
+                                        HeightRequest="150"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+
+                        <Label Text="Distribución General"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               Margin="0,20,0,0"/>
+
+                        <microcharts:ChartView 
+                            x:Name="mainPieChartView"
+                            HeightRequest="300"/>
+                    </VerticalStackLayout>
+
+                    <!-- Distribución por Frame -->
+                    <VerticalStackLayout x:Name="FrameDistributionSection" IsVisible="False" Spacing="20">
+                        <Label Text="Distribución por Frame"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#03408c"/>
+
+                        <Grid HorizontalOptions="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                            <BoxView Color="#00FF00" WidthRequest="20" HeightRequest="20" Grid.Column="0"/>
+                            <Label Text="Correcto" Grid.Column="1" FontSize="14"/>
+
+                            <BoxView Color="#FFFF00" WidthRequest="20" HeightRequest="20" Grid.Column="2"/>
+                            <Label Text="Advertencia" Grid.Column="3" FontSize="14"/>
+
+                            <BoxView Color="#FF0000" WidthRequest="20" HeightRequest="20" Grid.Column="4"/>
+                            <Label Text="Incorrecto" Grid.Column="5" FontSize="14"/>
+                        </Grid>
+
+                        <microcharts:ChartView 
+                            x:Name="chartView"
+                            HeightRequest="300"/>
+                    </VerticalStackLayout>
+
+                    <!-- Línea de Tiempo (SECCIÓN CORREGIDA) -->
+                    <VerticalStackLayout x:Name="AccumulativeSection" IsVisible="False" Spacing="10">
+                        <Label Text="Línea de Tiempo de Postura"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Center"
+                                TextColor="#03408c"/>
+
+                        <!-- Visor de frames -->
+                        <Border Stroke="LightGray" 
+                                BackgroundColor="Transparent"
+                                Padding="0" 
+                                Margin="20,10"
+                                HeightRequest="350"
+                                HorizontalOptions="FillAndExpand"
+                                VerticalOptions="Start">
+                            <Image x:Name="currentFrameImage" 
+                                    Aspect="AspectFit"
+                                    HorizontalOptions="FillAndExpand"
+                                    VerticalOptions="FillAndExpand"/>
+                        </Border>
+
+                        <!-- Controles de reproducción -->
+                        <Border Stroke="Transparent"
+                                BackgroundColor="#f0f0f0"
+                                Padding="10"
+                                Margin="20,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto">
+                                <!-- Botones izquierda -->
+                                <HorizontalStackLayout Grid.Column="0" HorizontalOptions="Start" Spacing="10">
+                                    <Button x:Name="btnRewind" 
+                                            Text="⏪ 10" 
+                                            Clicked="OnRewindClicked"
+                                            WidthRequest="80"
+                                            HeightRequest="40"
+                                            CornerRadius="20"
+                                            BackgroundColor="#303030"
+                                            TextColor="White"/>
+
+                                    <Button x:Name="btnPlayPause" 
+                                            Text="▶" 
+                                            Clicked="OnPlayPauseClicked"
+                                            WidthRequest="80"
+                                            HeightRequest="40"
+                                            CornerRadius="20"
+                                            BackgroundColor="#208cf9"
+                                            TextColor="White"/>
+                                </HorizontalStackLayout>
+
+                                <!-- Indicador central -->
+                                <Label x:Name="lblCurrentFrame"
+                                        Grid.Column="1"
+                                        Text="0/0"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        TextColor="#03408c"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="Center"/>
+
+                                <!-- Botones derecha -->
+                                <HorizontalStackLayout Grid.Column="2" HorizontalOptions="End" Spacing="10">
+                                    <Button Text="⏩ 10"
+                                        Clicked="OnForwardClicked"
+                                        WidthRequest="80"
+                                        HeightRequest="40"
+                                        CornerRadius="20"
+                                        BackgroundColor="#303030"
+                                        TextColor="White"/>
+
+                                    <Button Text="⛶ Pantalla"
+                                        Clicked="OnFullScreenClicked"
+                                        WidthRequest="120"
+                                        HeightRequest="40"
+                                        CornerRadius="20"
+                                        BackgroundColor="#303030"
+                                        TextColor="White"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Gráfica de línea de tiempo -->
+                        <microcharts:ChartView x:Name="accumulativeChartView"
+                           HeightRequest="150"
+                           Margin="20,10"/>
+
+
+                        <!-- Slider de línea de tiempo -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" 
+          Padding="20,10" 
+          Margin="20,0"
+          BackgroundColor="#f8f8f8"
+          RowDefinitions="Auto">
+                            <Label Text="0" 
+               Grid.Column="0"
+               TextColor="#03408c"
+               VerticalOptions="Center"
+               Margin="5,0"/>
+
+                            <Slider x:Name="timelineSlider" 
+                Grid.Column="1"
+                Minimum="0"
+                Maximum="100"
+                ValueChanged="OnTimelineSliderValueChanged"
+                HorizontalOptions="FillAndExpand"
+                VerticalOptions="Center"/>
+
+                            <Label x:Name="lblTotalFrames"
+               Grid.Column="2"
+               Text="0"
+               TextColor="#03408c"
+               VerticalOptions="Center"
+               Margin="5,0"/>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Comparación por Ángulo -->
+                    <VerticalStackLayout x:Name="AngleComparisonSection" IsVisible="False" Spacing="20">
+                        <Label Text="Comparación por Ángulo"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#03408c"/>
+
+                        <microcharts:ChartView 
+                            x:Name="angleComparisonChart"
+                            HeightRequest="400"/>
+                    </VerticalStackLayout>
+
+                    <!-- Tendencias -->
+                    <VerticalStackLayout x:Name="TrendsSection" IsVisible="False" Spacing="10">
+                        <Label Text="Tendencias Detalladas"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#03408c"
+                               Margin="0,0,0,10"/>
+
+                        <microcharts:ChartView 
+                            x:Name="trendsChartView"
+                            HeightRequest="300"/>
+
+                        <VerticalStackLayout Spacing="10" Margin="0,20,0,0">
+                            <Label Text="Ángulos Detectados - Resumen Completo"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   TextColor="#03408c"/>
+
+                            <ListView x:Name="fullAnglesListView"
+                                      HasUnevenRows="True"
+                                      VerticalScrollBarVisibility="Always"
+                                      SelectionMode="None"
+                                      HeightRequest="300">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <ViewCell>
+                                            <Grid Padding="15,8" ColumnDefinitions="Auto,*,Auto,Auto">
+                                                <Label Text="{Binding FrameNumber, StringFormat='Frame: {0}'}"
+                                                       Grid.Column="0"
+                                                       FontSize="14"
+                                                       FontAttributes="Bold"
+                                                       WidthRequest="100"/>
+
+                                                <Label Text="{Binding AngleName}"
+                                                       Grid.Column="1"
+                                                       FontSize="14"
+                                                       HorizontalOptions="Start"/>
+
+                                                <Label Text="{Binding AngleValue, StringFormat='{0:F2}°'}"
+                                                       Grid.Column="2"
+                                                       FontSize="14"
+                                                       HorizontalOptions="End"
+                                                       WidthRequest="80"/>
+
+                                                <Label Text="{Binding Status}"
+                                                       Grid.Column="3"
+                                                       TextColor="{Binding StatusColor}"
+                                                       FontSize="14"
+                                                       FontAttributes="Bold"
+                                                       HorizontalOptions="End"
+                                                       WidthRequest="150"/>
+                                            </Grid>
+                                        </ViewCell>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Grid>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

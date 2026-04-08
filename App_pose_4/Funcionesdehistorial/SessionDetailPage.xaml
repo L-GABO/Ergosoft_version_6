@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:charts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             xmlns:local="clr-namespace:App_pose_4"
+             x:Class="App_pose_4.SessionDetailPage"
+             Title="Detalle de Sesión">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <!-- Encabezado -->
+            <Grid ColumnDefinitions="Auto, *">
+                <Image Source="{Binding ThumbnailPath}"
+                       WidthRequest="100"
+                       HeightRequest="100"
+                       Aspect="AspectFill"/>
+
+                <StackLayout Grid.Column="1" Padding="10">
+                    <Label Text="{Binding CustomName}"
+                           FontSize="Title"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="{Binding CreatedAt, StringFormat='Fecha: {0:dd/MM/yyyy HH:mm}'}"/>
+
+                    <Label Text="{Binding Configuration.Name, StringFormat='Tipo: {0}'}"
+                           TextColor="#512DA8"
+                           FontAttributes="Italic"/>
+                </StackLayout>
+            </Grid>
+
+            <!-- Resumen Estadístico -->
+            <Frame CornerRadius="10" BackgroundColor="#F5F5F5">
+                <StackLayout>
+                    <Label Text="Resumen Estadístico" FontAttributes="Bold"/>
+
+                    <Grid ColumnDefinitions="*, *, *" RowDefinitions="Auto, Auto">
+                        <Label Text="Postura Promedio" Grid.Row="0" Grid.Column="0"/>
+                        <Label Text="{Binding AveragePostureScore, StringFormat='{0:F1}%'}"
+                               Grid.Row="1" Grid.Column="0"/>
+
+                        <Label Text="Duración" Grid.Row="0" Grid.Column="1"/>
+                        <Label Text="{Binding Frames.Count, StringFormat='{0} frames'}"
+                               Grid.Row="1" Grid.Column="1"/>
+
+                        <Label Text="Calificación" Grid.Row="0" Grid.Column="2"/>
+                        <Label Text="{Binding AveragePostureScore, StringFormat='{0:F1}%'}"
+                               BackgroundColor="#9E9E9E"
+                               TextColor="White"
+                               Padding="5,2"
+                               Grid.Row="1" Grid.Column="2"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Miniatura -->
+            <Image x:Name="thumbnailImage" 
+                   HeightRequest="200"
+                   Aspect="AspectFill"/>
+
+            <!-- Metadatos -->
+            <Label x:Name="sessionNameLabel" 
+                   FontSize="Title"
+                   FontAttributes="Bold"/>
+
+            <Label x:Name="dateLabel"
+                   FontSize="Subtitle"/>
+
+            <Label x:Name="configLabel"
+                   TextColor="{StaticResource Secondary}"
+                   FontSize="Subtitle"/>
+
+            <!-- Estadísticas -->
+            <Frame CornerRadius="10" BackgroundColor="{StaticResource LightBackground}">
+                <StackLayout x:Name="statsContainer" Spacing="8"/>
+            </Frame>
+
+            <!-- Gráficos -->
+            <Label Text="Gráficos de Evolución" FontSize="Subtitle"/>
+            <BoxView HeightRequest="200" BackgroundColor="LightGray"/>
+
+            <!-- Botones de acción -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Reproducir" 
+                        Clicked="OnPlayClicked"
+                        Grid.Column="0"/>
+
+                <Button Text="Exportar Reporte" 
+                        Clicked="OnExportClicked"
+                        Grid.Column="1"/>
+            </Grid>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

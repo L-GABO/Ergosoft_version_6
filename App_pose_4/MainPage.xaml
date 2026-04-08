@@ -1,0 +1,472 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="App_pose_4.MainPage">
+
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="250,*" BackgroundColor="White">
+        <!-- Barra superior mejorada -->
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" BackgroundColor="#0557bb" HeightRequest="60">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>      <!-- Menú -->
+                <ColumnDefinition Width="Auto"/>      <!-- Norma -->
+                <ColumnDefinition Width="Auto"/>      <!-- Peso -->
+                <ColumnDefinition Width="*"/>         <!-- Título -->
+                <ColumnDefinition Width="Auto"/>      <!-- Modo trabajo -->
+                <ColumnDefinition Width="Auto"/>      <!-- Historial -->
+
+            </Grid.ColumnDefinitions>
+
+            <!-- Botón menú -->
+            <!-- Reemplaza el Button por este ImageButton -->
+            <ImageButton Grid.Column="0"
+            
+                Clicked="OnToggleSidePanelClicked"
+             BackgroundColor="Transparent"
+             Aspect="AspectFit"
+             WidthRequest="40"
+             HeightRequest="40"
+             Margin="15,0"
+             VerticalOptions="Center"
+             HorizontalOptions="Start"
+             SemanticProperties.Description="Abrir menú"/>
+
+
+                <!-- Título central -->
+            <Image Grid.Column="2"
+       
+                Aspect="AspectFit"
+                HeightRequest="36"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                SemanticProperties.Description="Análisis de Postura — logo"/>
+
+            <!-- Ergo -->
+            <Image Grid.Column="3"
+                Source="ergo.png"
+                Aspect="AspectFit"
+                HeightRequest="36"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                SemanticProperties.Description="Análisis de Postura — logo"/>
+
+            <!-- Botón historial -->
+            <Button Grid.Column="5"
+                    Text="Historial" 
+                    Clicked="OnShowHistoryClicked" 
+                    BackgroundColor="Transparent" 
+                    TextColor="White"
+                    Margin="0,0,15,0"
+                    VerticalOptions="Center"/>
+
+        </Grid>
+
+        <!-- Panel lateral -->
+        <Grid x:Name="SidePanel"
+      Grid.Row="1"
+      Grid.Column="0"
+      BackgroundColor="White"
+      IsVisible="True"
+      Padding="20,40"
+      VerticalOptions="FillAndExpand"
+      WidthRequest="220">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- 0: Título -->
+                <RowDefinition Height="12" />
+                <!-- 1: espacio -->
+                <RowDefinition Height="Auto" />
+                <!-- 2: Grabar -->
+                <RowDefinition Height="Auto" />
+                <!-- 3: Abrir carpeta -->
+                <RowDefinition Height="Auto" />
+                <!-- 4: Seleccionar existente -->
+                <RowDefinition Height="Auto" />
+                <!-- 5: Tiempo Real -->
+                <RowDefinition Height="Auto" />
+                <!-- 6: Gráficas -->
+                <RowDefinition Height="Auto" />
+                <!-- 7: Crear video -->
+                <RowDefinition Height="Auto" />
+                <!-- 8: Expander (antes era 6) -->
+            </Grid.RowDefinitions>
+
+            <!-- Título (ocupa ambas columnas) -->
+            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+           Text="Menú Principal"
+           FontSize="18"
+           FontAttributes="Bold"
+           TextColor="#333"
+           Padding="0,0,0,10"/>
+
+            <!-- Grabar nuevo video -->
+            <Image Grid.Row="2" Grid.Column="0"
+           Source="video_icon.png"
+           WidthRequest="20" HeightRequest="40"
+           VerticalOptions="Center" />
+            <Frame Grid.Row="2" Grid.Column="1"
+           x:Name="frameCapture"
+           Padding="8,6"
+           CornerRadius="8"
+           BackgroundColor="Transparent"
+           BorderColor="Transparent"
+           HasShadow="False">
+                <Label Text="Grabar" TextColor="#333" VerticalOptions="Center" />
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCaptureClicked" />
+                    <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Abrir carpeta -->
+            <Image Grid.Row="3" Grid.Column="0"
+           Source="folder_icon.png"
+           WidthRequest="20" HeightRequest="40"
+           VerticalOptions="Center" />
+            <Frame Grid.Row="3" Grid.Column="1"
+           x:Name="frameOpenFolder"
+           Padding="8,6"
+           CornerRadius="8"
+           BackgroundColor="Transparent"
+           BorderColor="Transparent"
+           HasShadow="False">
+                <Label Text="Abrir carpeta" TextColor="#333" VerticalOptions="Center" />
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOpenVideoFolderClicked" />
+                    <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Seleccionar existente -->
+            <Image Grid.Row="4" Grid.Column="0"
+           Source="video_file_icon.png"
+           WidthRequest="20" HeightRequest="40"
+           VerticalOptions="Center" />
+            <Frame Grid.Row="4" Grid.Column="1"
+           x:Name="frameSelectVideo"
+           Padding="8,6"
+           CornerRadius="8"
+           BackgroundColor="Transparent"
+           BorderColor="Transparent"
+           HasShadow="False">
+                <Label Text="Seleccionar" TextColor="#333" VerticalOptions="Center" />
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSelectExistingVideoClicked" />
+                    <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Graficas -->
+            <Image Grid.Row="6" Grid.Column="0"
+       Source="grafica_icon.png"           
+                WidthRequest="20" HeightRequest="40"
+       VerticalOptions="Center" />
+            <Frame Grid.Row="6" Grid.Column="1"
+       x:Name="frameGraphs"
+       Padding="8,6"
+       CornerRadius="8"
+       BackgroundColor="Transparent"
+       BorderColor="Transparent"
+       HasShadow="False">
+                <Label Text="Gráficas" TextColor="#333" VerticalOptions="Center" />
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnShowGraphClicked" />
+                    <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Crear Video -->
+            <Image Grid.Row="7" Grid.Column="0"
+       Source="guardar_imagen_icon.png"
+                WidthRequest="20" HeightRequest="40"
+       VerticalOptions="Center" />
+            <Frame Grid.Row="7" Grid.Column="1"
+       x:Name="frameCreateVideo"
+       Padding="8,6"
+       CornerRadius="8"
+       BackgroundColor="Transparent"
+       BorderColor="Transparent"
+       HasShadow="False">
+                <Label Text="Guardar video" TextColor="#333" VerticalOptions="Center" />
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCreateVideoClicked" />
+                    <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Expander (header + content) en la misma etiqueta, ocupa ambas columnas -->
+            <Image Grid.Row="8" Grid.Column="0"
+Source="engranaje_icon.png"
+WidthRequest="20" HeightRequest="40"
+VerticalOptions="Center" />
+
+            <toolkit:Expander Grid.Row="8" Grid.Column="1" x:Name="configExpander">
+                <toolkit:Expander.Header>
+                    <Frame x:Name="frameConfig"
+                   Padding="8"
+                   CornerRadius="8"
+                   BackgroundColor="Transparent"
+                   BorderColor="Transparent"
+                   HasShadow="False">
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="Configuracion" TextColor="#333" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Frame.GestureRecognizers>
+                            <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </toolkit:Expander.Header>
+
+                <toolkit:Expander.Content>
+                    <VerticalStackLayout Spacing="10" Padding="20,10">
+                        <Label Text="Tipo de Norma" FontSize="14" TextColor="#208cf9"/>
+                        <Picker x:Name="normTypePicker" Title="Selecciona una norma" TitleColor="Gray" TextColor="#333" SelectedIndexChanged="OnNormTypeChanged" ItemDisplayBinding="{Binding Name}" />
+
+                        <Label Text="Modo de trabajo" FontSize="14" TextColor="#208cf9"/>
+                        <Picker x:Name="workModePicker" Title="Selecciona modo" TitleColor="Gray" TextColor="#333" />
+
+                        <Label Text="Peso" FontSize="14" TextColor="#208cf9"/>
+                        <Picker x:Name="weightPicker" Title="Selecciona peso" TitleColor="Gray" TextColor="#333">
+                            <Picker.Items>
+                                <x:String>0-10kg</x:String>
+                                <x:String>11-17kg</x:String>
+                                <x:String>18-25kg</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+                </toolkit:Expander.Content>
+            </toolkit:Expander>
+        </Grid>
+
+        <!-- Contenido principal -->
+        <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto" ColumnDefinitions="*" Padding="20">
+            <!-- Fondo degradado -->
+            <BoxView Grid.RowSpan="4">
+                <BoxView.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#e3f1fd" Offset="0"/>
+                        <GradientStop Color="#fefdfb" Offset="1"/>
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+
+            <!-- Contenedor azul de fondo -->
+            <Frame Grid.Row="0"
+       Padding="15"
+       CornerRadius="0"
+       BackgroundColor="#0557bb"
+       BorderColor="#0557bb"
+       HasShadow="True"
+       Margin="0,0,0,15">
+
+                <!-- Contenedor horizontal para las tres secciones -->
+                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center" VerticalOptions="Center">
+
+                    <!-- Primera sección -->
+                    <Frame CornerRadius="12"
+               BackgroundColor="White"
+               HasShadow="True"
+               Padding="12"
+               BorderColor="#e6e6e6">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Frame Padding="10"
+                   WidthRequest="50"
+                   HeightRequest="50"
+                   CornerRadius="25"
+                   BackgroundColor="#E2F3F9"
+                   HasShadow="False"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center">
+                                <Image Source="mode_icon.png"
+                       WidthRequest="25"
+                       HeightRequest="25"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+                            </Frame>
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="Modo"
+                           FontSize="12"
+                           TextColor="#667"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"/>
+                                <Label x:Name="statusLabel"
+                           Text="Levantamiento de cajas (NOM-036)"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#111"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!-- Segunda sección -->
+                    <Frame CornerRadius="12"
+               BackgroundColor="White"
+               HasShadow="True"
+               Padding="12"
+               BorderColor="#e6e6e6">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Frame Padding="10"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                CornerRadius="25"
+                                BackgroundColor="#FDF9E6"
+                                HasShadow="False"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+                                <Image Source="descripcion_icon.png"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                            </Frame>
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="Configuración"
+                           FontSize="12"
+                           TextColor="#667"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"/>
+                                <Label x:Name="configDescriptionLabel"
+                           Text="Descripción de configuración"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#111"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!-- Tercera sección -->
+                    <Frame CornerRadius="12"
+               BackgroundColor="White"
+               HasShadow="True"
+               Padding="12"
+               BorderColor="#e6e6e6">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Frame Padding="10"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                CornerRadius="25"
+                                BackgroundColor="#E5FBF1"
+                                HasShadow="False"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+                                <Image Source="angulo_icon.png"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                            </Frame>
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="Detalles"
+                           FontSize="12"
+                           TextColor="#667"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"/>
+                                <Label x:Name="configDetailsLabel"
+                           Text="Detalles adicionales"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#111"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                </HorizontalStackLayout>
+            </Frame>
+
+
+            <!-- CONTENEDOR MULTIMEDIA -->
+             <Frame Grid.Row="2" 
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   CornerRadius="10"
+                   BackgroundColor="Black"
+                   BorderColor="LightGray"
+                   Padding="0"
+                   HasShadow="True">
+                <Grid x:Name="mediaContainer"
+                      WidthRequest="700"
+                      HeightRequest="460">
+                    <!-- MediaElement ahora visible y con prioridad -->
+                    <toolkit:MediaElement x:Name="mediaElement"
+                                         Aspect="AspectFit"
+                                          ShouldShowPlaybackControls="True"
+                                          ShouldAutoPlay="True"
+                                          ShouldLoopPlayback="False"
+                                          IsVisible="True"/>
+
+                    <!-- Image para skeleton (superpuesto pero transparente) -->
+                    <Image x:Name="skeletonOverlay"
+                           Aspect="AspectFit"
+                           IsVisible="True"/>
+
+                    <ActivityIndicator x:Name="loadingIndicator"
+                                       IsRunning="True"
+                                       IsVisible="False"
+                                       Color="White"
+                                       BackgroundColor="Transparent"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                </Grid>
+            </Frame>
+
+            <!-- Barra de progreso -->
+            <ProgressBar x:Name="processingProgressBar"
+                         Grid.Row="3"
+                         Progress="0"
+                         HeightRequest="15"
+                         Margin="40,20"
+                         VerticalOptions="End"
+                         IsVisible="False"
+                         BackgroundColor="#e0e0e0"
+                         ProgressColor="#208cf9"/>
+
+            <!-- Controles de reproducción -->
+            <Grid Grid.Row="3" ColumnDefinitions="*,Auto,*" Padding="0,20">
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="15">
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+
+                        <Button x:Name="btnPlayPause"
+                                Text="⏸ Pausar"
+                                Clicked="OnPlayPauseClicked"
+                                WidthRequest="140"
+                                HeightRequest="40"
+                                BackgroundColor="#208cf9"/>
+
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                        <Button Text="📺 Pantalla Completa"
+                                Clicked="OnFullScreenClicked"
+                                WidthRequest="180"
+                                HeightRequest="40"
+                                BackgroundColor="#208cf9"/>
+
+                        <Button x:Name="btnNewSession"
+                                Text="Nueva Sesión"
+                                Clicked="OnNewSessionClicked"
+                                IsVisible="false"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"
+                                Margin="10"/>
+
+                        <Button x:Name="btnCancel" 
+                                Text="❌ Cancelar" 
+                                Clicked="OnCancelClicked"
+                                IsVisible="False"
+                                WidthRequest="140"
+                                HeightRequest="40"
+                                BackgroundColor="#FF6B6B"
+                                TextColor="White"/>
+
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

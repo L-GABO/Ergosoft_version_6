@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:App_pose_4.Controls"
+             xmlns:local="clr-namespace:App_pose_4"
+             x:Class="App_pose_4.CalendarViewPage"
+             Title="Calendario de Sesiones">
+
+    <ContentPage.Resources>
+        <local:NotNullToBoolConverter x:Key="NotNullToBool"/>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Encabezado con controles de navegación -->
+        <Grid ColumnDefinitions="Auto,*,Auto" 
+              Padding="10" 
+              BackgroundColor="{StaticResource Primary}"
+              Grid.Row="0">
+
+            <Button Text="◀" 
+                    FontSize="Title"
+                    TextColor="White"
+                    BackgroundColor="Transparent"
+                    Clicked="OnPreviousMonthClicked"
+                    Grid.Column="0"/>
+
+            <Label x:Name="monthLabel" 
+                   TextColor="White"
+                   FontSize="Title"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Grid.Column="1"/>
+
+            <Button Text="▶" 
+                    FontSize="Title"
+                    TextColor="White"
+                    BackgroundColor="Transparent"
+                    Clicked="OnNextMonthClicked"
+                    Grid.Column="2"/>
+        </Grid>
+
+        <!-- Calendario principal -->
+        <Grid x:Name="calendarGrid"
+              Grid.Row="1"
+              Padding="10"
+              RowDefinitions="Auto,*,*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*,*,*,*">
+
+            <!-- Días de la semana -->
+            <Label Text="Dom" Grid.Row="0" Grid.Column="0" HorizontalOptions="Center"/>
+            <Label Text="Lun" Grid.Row="0" Grid.Column="1" HorizontalOptions="Center"/>
+            <Label Text="Mar" Grid.Row="0" Grid.Column="2" HorizontalOptions="Center"/>
+            <Label Text="Mié" Grid.Row="0" Grid.Column="3" HorizontalOptions="Center"/>
+            <Label Text="Jue" Grid.Row="0" Grid.Column="4" HorizontalOptions="Center"/>
+            <Label Text="Vie" Grid.Row="0" Grid.Column="5" HorizontalOptions="Center"/>
+            <Label Text="Sáb" Grid.Row="0" Grid.Column="6" HorizontalOptions="Center"/>
+
+            <!-- Los días se generarán dinámicamente en el código -->
+        </Grid>
+
+        <!-- Vista de sesiones del día seleccionado -->
+        <Frame Grid.Row="2" 
+               Padding="0"
+               CornerRadius="0"
+               IsVisible="{Binding SelectedDate, Converter={StaticResource NotNullToBool}}">
+
+            <Grid RowDefinitions="Auto,*">
+                <Label Text="{Binding SelectedDate, StringFormat='Sesiones del {0:dd MMMM yyyy}'}"
+                       FontAttributes="Bold"
+                       Padding="10"
+                       BackgroundColor="{StaticResource LightBackground}"/>
+
+                <CollectionView x:Name="daySessionsCollection"
+                                Grid.Row="1"
+                                SelectionMode="Single"
+                                SelectionChanged="OnDaySessionSelected">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10"
+                                  ColumnDefinitions="Auto,*,Auto"
+                                  RowDefinitions="Auto,Auto">
+
+                                <Image Source="{Binding ThumbnailPath}"
+                                       WidthRequest="60"
+                                       HeightRequest="60"
+                                       Aspect="AspectFill"
+                                       Grid.RowSpan="2"/>
+
+                                <Label Text="{Binding CustomName}"
+                                       Grid.Column="1"
+                                       Grid.Row="0"/>
+
+                                <Label Text="{Binding CreatedAt, StringFormat='{0:HH:mm}'}"
+                                       Grid.Column="1"
+                                       Grid.Row="1"/>
+
+                                <controls:SessionIndicatorView Session="{Binding}"
+                                                               Grid.Column="2"
+                                                               Grid.RowSpan="2"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Frame>
+    </Grid>
+</ContentPage>
